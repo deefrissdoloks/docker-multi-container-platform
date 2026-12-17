@@ -1,41 +1,50 @@
-# Docker Multi-Container Inventory Platform
+<div align="center">
+
+![Docker Multi-Container Inventory Platform](assets/header.svg)
+
+<br>
 
 **A containerized inventory platform featuring REST API services, persistent database storage, automated CI, and integrated infrastructure monitoring.**
 
-[![CI](https://github.com/defrisdoloksaribu/docker-multi-container-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/defrisdoloksaribu/docker-multi-container-platform/actions/workflows/ci.yml)
-![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
-![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?logo=prometheus&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-F46800?logo=grafana&logoColor=white)
+<br>
 
-**Author:** Defris Doloksaribu  
-**Focus:** DevOps · Containerization · CI · Infrastructure Monitoring  
-**Repository:** [docker-multi-container-platform](https://github.com/defrisdoloksaribu/docker-multi-container-platform)
+[![CI](https://github.com/defrisdoloksaribu/docker-multi-container-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/defrisdoloksaribu/docker-multi-container-platform/actions/workflows/ci.yml)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
+
+**Author:** Defris Doloksaribu · **Focus:** DevOps · Containerization · CI · Infrastructure Monitoring
+
+[Repository](https://github.com/defrisdoloksaribu/docker-multi-container-platform) · [Portfolio](https://deefrissdoloks.github.io/defris-dolokaribu-portfolio/)
+
+</div>
 
 ---
 
-## 1. Project Overview
+## 📌 1. Project Overview
 
-The **Docker Multi-Container Inventory Platform** is a practical DevOps project designed to demonstrate containerized application deployment, persistent storage, continuous integration, and infrastructure monitoring.
+The **Docker Multi-Container Inventory Platform** is a practical DevOps project that demonstrates containerized application deployment, persistent storage, continuous integration, and infrastructure monitoring.
 
 The application uses **FastAPI** to provide inventory REST API endpoints, **PostgreSQL** for persistent data storage, and **Nginx** as a reverse proxy.
 
-Infrastructure monitoring is implemented using **Prometheus, cAdvisor, and Grafana**, supported by a custom Python-based Docker Stats Exporter. **GitHub Actions** automates application testing and Docker image builds.
+Infrastructure monitoring is implemented with **Prometheus**, **cAdvisor**, and **Grafana**, supported by a custom Python-based **Docker Stats Exporter**. **GitHub Actions** automates application testing and Docker image builds.
 
-### Key Features
+### ✨ Key Features
 
-- Multi-container application orchestration using Docker Compose.
-- REST API development with FastAPI.
-- Persistent database storage using PostgreSQL.
-- Reverse proxy configuration with Nginx.
-- Container resource monitoring using Prometheus and cAdvisor.
-- Custom Docker metrics collection using Python.
-- CI workflow for automated testing and Docker image builds.
+- Multi-container application orchestration using Docker Compose
+- REST API development with FastAPI
+- Persistent database storage using PostgreSQL
+- Reverse proxy configuration with Nginx
+- Container resource monitoring using Prometheus and cAdvisor
+- Custom Docker metrics collection using Python
+- CI workflow for automated testing and Docker image builds
 
-## 2. System Architecture
+## 🏗️ 2. System Architecture
 
-The following diagram illustrates the application flow, monitoring components, and continuous integration workflow.
+The diagram below shows the request flow, the monitoring components, and the CI workflow.
 
 ```mermaid
 flowchart TB
@@ -68,7 +77,7 @@ flowchart TB
 
 ### Service Components
 
-The platform consists of six Docker Compose services:
+The platform consists of **six Docker Compose services**:
 
 | Service | Responsibility |
 |---|---|
@@ -79,32 +88,33 @@ The platform consists of six Docker Compose services:
 | `prometheus` | Collects and stores monitoring metrics |
 | `grafana` | Visualizes monitoring data through dashboards |
 
-**Custom Docker Stats Exporter** runs separately on the Windows host. It is not part of the six Docker Compose services.
+> The **Custom Docker Stats Exporter** runs separately on the Windows host. It is **not** one of the six Compose services.
 
-## 3. Technology Stack
+## 🧰 3. Technology Stack
 
 | Category | Technology |
 |---|---|
 | Application | Python, FastAPI |
 | Database | PostgreSQL 17 |
 | Containerization | Docker, Docker Compose |
-| Reverse Proxy | Nginx |
+| Reverse proxy | Nginx |
 | Monitoring | Prometheus, cAdvisor, Grafana |
-| Custom Metrics | Python Docker Stats Exporter |
-| Continuous Integration | GitHub Actions |
+| Custom metrics | Python Docker Stats Exporter |
+| Continuous integration | GitHub Actions |
 | Testing | pytest |
 
-## 4. Getting Started
+## 🚀 4. Getting Started
 
-### Prerequisites
+<details open>
+<summary><b>Prerequisites</b></summary>
 
-Make sure the following tools are installed:
+- Docker Desktop with **Linux containers** enabled
+- Git
+- Python 3 (for the custom metrics exporter)
 
-- Docker Desktop with Linux containers enabled.
-- Git.
-- Python 3 for the custom metrics exporter.
+</details>
 
-### Clone the Repository
+### Clone the repository
 
 ```cmd
 git clone https://github.com/defrisdoloksaribu/docker-multi-container-platform.git
@@ -112,65 +122,63 @@ cd docker-multi-container-platform
 copy .env.example .env
 ```
 
-Configure the required credentials and environment variables in the `.env` file before starting the services.
+Configure the required credentials and environment variables in `.env` before starting the services.
 
-### Start the Platform
+### Start the platform
 
 ```cmd
 docker compose up --build -d
 docker compose ps
 ```
 
-The command starts the application and monitoring services in detached mode.
+This starts the application and monitoring services in detached mode.
 
-### Start the Custom Exporter
+### Start the custom exporter
 
-Open a second CMD terminal from the project root directory:
+Open a **second CMD terminal** from the project root directory:
 
 ```cmd
 py tools\docker-stats-exporter\exporter.py
 ```
 
-Keep the exporter process running while custom Docker metrics are required.
+Keep the exporter running while custom Docker metrics are needed.
 
-## 5. Service Endpoints
+## 🌐 5. Service Endpoints
 
 | Component | URL |
 |---|---|
 | Inventory API | http://localhost:8080 |
-| API Health Check | http://localhost:8080/health |
-| Inventory Items | http://localhost:8080/items |
+| API health check | http://localhost:8080/health |
+| Inventory items | http://localhost:8080/items |
 | Prometheus | http://localhost:9090 |
-| Prometheus Targets | http://localhost:9090/targets |
+| Prometheus targets | http://localhost:9090/targets |
 | Grafana | http://localhost:3000 |
-| Custom Exporter Metrics | http://localhost:9713/metrics |
+| Custom exporter metrics | http://localhost:9713/metrics |
 
 ### Verify the API
 
-Run the following commands from Windows CMD:
+From Windows CMD:
 
 ```cmd
 curl.exe http://localhost:8080/health
 curl.exe http://localhost:8080/items
 ```
 
-The health endpoint can be used to verify API availability, while the items endpoint returns inventory data.
+The health endpoint verifies that the API is available. The items endpoint returns the inventory data.
 
-### Grafana Data Source
+### Grafana data source
 
-Configure Prometheus as the Grafana data source using the internal Docker service address:
+Add Prometheus as the Grafana data source using the internal Docker service address:
 
 ```text
 http://prometheus:9090
 ```
 
-Use the credentials configured in `.env` to access Grafana.
+Use the credentials configured in `.env` to sign in to Grafana.
 
-## 6. Infrastructure Monitoring
+## 📊 6. Infrastructure Monitoring
 
-The platform uses Prometheus and cAdvisor to collect and monitor container metrics.
-
-The custom Python exporter provides additional Docker resource metrics:
+Prometheus and cAdvisor collect and monitor container metrics. The custom Python exporter adds Docker resource metrics:
 
 | Metric | Description |
 |---|---|
@@ -179,7 +187,8 @@ The custom Python exporter provides additional Docker resource metrics:
 | `docker_container_memory_limit_bytes` | Container memory limit in bytes |
 | `docker_container_up` | Container availability status |
 
-### Example PromQL Queries
+<details>
+<summary><b>Example PromQL queries</b></summary>
 
 ```promql
 up{job="cadvisor"}
@@ -189,40 +198,34 @@ docker_container_memory_usage_bytes
 docker_container_up
 ```
 
-**Exporter limitation:** The custom exporter retrieves container statistics using `docker stats --no-stream`. Stopped containers may not appear in the returned metrics. The exporter must also be started manually on the Windows host.
+</details>
 
-## 7. Continuous Integration and Testing
+> ⚠️ **Exporter limitation:** The exporter gets container statistics with `docker stats --no-stream`, so stopped containers may not appear in the metrics. It must also be started manually on the Windows host.
 
-GitHub Actions runs the CI workflow when changes are pushed or pull requests are opened against the `main` branch.
+## 🔄 7. Continuous Integration and Testing
 
-### CI Pipeline Stages
+GitHub Actions runs the CI workflow on pushes and pull requests against the `main` branch.
 
-1. Check out the repository source code.
-2. Set up the Python environment.
-3. Install development dependencies.
-4. Execute automated tests using pytest.
-5. Build the Docker image.
+### CI pipeline stages
 
-A previously recorded local test result was **3 passed**. Check the repository's **Actions** tab for the latest workflow execution status.
+1. Check out the repository source code
+2. Set up the Python environment
+3. Install development dependencies
+4. Run automated tests with pytest
+5. Build the Docker image
 
-### Validation and Manual Tests
+A previously recorded local test result was **3 passed**. Check the repository's **Actions** tab for the latest workflow status.
 
-The project validation activities include:
+### Validation and manual tests
 
-- API health endpoint verification.
-- Container status and monitoring checks.
-- Manual API restart testing.
-- Database persistence testing after recreating the database container while retaining its named volume.
+- API health endpoint verification
+- Container status and monitoring checks
+- Manual API restart testing
+- Database persistence testing after recreating the database container while keeping its named volume
 
-### Implementation Scope
+> The API recovery test uses a **manual restart**, not automatic self-healing. The current workflow runs automated tests and builds the Docker image; it does **not** yet deploy automatically.
 
-The API recovery test uses a **manual restart**, not automatic self-healing.
-
-The current GitHub Actions workflow performs automated testing and Docker image building. It does not yet implement automatic deployment.
-
-## 8. Project Documentation and Evidence
-
-Detailed documentation is available in the `docs/` directory.
+## 📚 8. Documentation and Evidence
 
 | Document | Description |
 |---|---|
@@ -230,27 +233,28 @@ Detailed documentation is available in the `docs/` directory.
 | [Installation Guide](docs/guides/INSTALLATION.md) | Environment setup and deployment instructions |
 | [Monitoring Guide](docs/guides/MONITORING.md) | Prometheus, Grafana, and exporter configuration |
 | [Testing Guide](docs/guides/TESTING.md) | Testing scenarios and validation procedures |
-| [Troubleshooting Guide](docs/guides/TROUBLESHOOTING.md) | Common issues and troubleshooting steps |
+| [Troubleshooting Guide](docs/guides/TROUBLESHOOTING.md) | Common issues and fixes |
 | [Project Report](docs/laporan/README.md) | Project report and implementation documentation |
 | [Screenshot Evidence](docs/screenshots/README.md) | Screenshot index and implementation evidence |
 
-See the [screenshots directory](docs/screenshots/) for visual evidence of the API, Docker containers, Prometheus, Grafana, and GitHub Actions.
+Visual evidence of the API, Docker containers, Prometheus, Grafana, and GitHub Actions is in the [screenshots directory](docs/screenshots/).
 
-## 9. Current Limitations and Future Improvements
+## 🛣️ 9. Limitations and Future Improvements
 
-The current implementation focuses on a local Docker Compose environment.
+The current implementation focuses on a **local Docker Compose** environment. Possible next steps:
 
-Potential improvements include:
+- [ ] Integration tests for application and database interactions
+- [ ] Automated database backup and restore procedures
+- [ ] Prometheus alert rules
+- [ ] Better container security and resource management
+- [ ] Automated deployment workflow
 
-- Adding integration tests for application and database interactions.
-- Implementing automated database backup and restore procedures.
-- Configuring Prometheus alert rules.
-- Improving container security and resource management.
-- Implementing an automated deployment workflow.
-
-These items are future development goals and are not claimed as completed features.
+> These are future goals and are **not** claimed as completed features.
 
 ---
 
-**Defris Doloksaribu** · [GitHub Profile](https://github.com/defrisdoloksaribu)
+<div align="center">
 
+**Defris Doloksaribu** · [GitHub](https://github.com/defrisdoloksaribu) · [Portfolio](https://deefrissdoloks.github.io/defris-dolokaribu-portfolio/)
+
+</div>
