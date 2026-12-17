@@ -1,6 +1,6 @@
 <div align="center">
 
-![Docker Multi-Container Inventory Platform](assets/header.svg)
+![Docker Multi-Container Inventory Platform](header.svg)
 
 <br>
 
